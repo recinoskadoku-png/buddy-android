@@ -45,9 +45,9 @@ public class AddConnectionActivity extends Screen implements Account.Listener, C
                     {"OpenRouter", R.string.conn_what_openrouter, ""},
                     {"AI/ML API", R.string.conn_what_aimlapi, ""}}},
             {R.string.conn_keys_makers, new Object[][]{
+                    {"Google AI Studio", R.string.conn_what_gemini, ""},
                     {"Anthropic", R.string.conn_what_models, "Claude"},
                     {"OpenAI", R.string.conn_what_models, "GPT"},
-                    {"Google AI Studio", R.string.conn_what_gemini, ""},
                     {"DeepSeek", R.string.conn_what_models, "DeepSeek"},
                     {"Mistral", R.string.conn_what_models, "Mistral"},
                     {"xAI", R.string.conn_what_models, "Grok"}}},
