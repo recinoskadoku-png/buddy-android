@@ -149,6 +149,28 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        if (Voice.micAllowed(this)) {
+            try { WakeWordService.start(this); }
+            catch (Exception e) { android.util.Log.w("HeyJarvis", "No se pudo iniciar la escucha", e); }
+        } else if (!getPreferences(MODE_PRIVATE).getBoolean("hey_jarvis_permission_asked", false)) {
+            getPreferences(MODE_PRIVATE).edit().putBoolean("hey_jarvis_permission_asked", true).apply();
+            requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, 730);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == 730 && grantResults.length > 0
+                && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            try { WakeWordService.start(this); }
+            catch (Exception e) { android.util.Log.w("HeyJarvis", "No se pudo iniciar la escucha", e); }
+        }
+    }
+
+    @Override
     protected void onPause() {
         shown = false;
         bubbleFollows();
