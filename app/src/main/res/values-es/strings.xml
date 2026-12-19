@@ -2887,7 +2887,7 @@
     <string name="conn_fact_copilot_get">El plan gratuito de GitHub incluye el agente de línea de comandos de Copilot, con una asignación de créditos de IA. El modelo se elige por ti.</string>
     <string name="conn_fact_copilot_who">Solo para cuentas personales que no reciben Copilot de una organización.</string>
     <string name="conn_fact_copilot_privacy">GitHub puede entrenar sus modelos con lo que envías. Eso se desactiva con «Allow GitHub to use my data for AI model training», en tus ajustes de Copilot en GitHub.</string>
-    <string name="conn_gemini_free">Nivel gratuito de Google AI Studio</string>
+    <string name="conn_gemini_free">Gemini gratis con Google AI Studio</string>
     <string name="conn_fact_gemini_get">Algunos modelos de Gemini, gratis dentro de límites por minuto y por día. Google AI Studio muestra los tuyos.</string>
     <string name="conn_fact_gemini_card">No hace falta cuenta de facturación: eso es para los niveles de pago.</string>
     <string name="conn_fact_gemini_privacy">Google usa lo que envías para mejorar sus productos, y revisores pueden leerlo: nada personal ni confidencial. En el EEE, Suiza y el Reino Unido se aplican las condiciones de pago, y no se usa de ese modo.</string>

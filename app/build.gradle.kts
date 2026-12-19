@@ -58,7 +58,9 @@ android {
         release {
             isMinifyEnabled = false
             vcsInfo.include = false
-            if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
+            // A personal sideload build must always be installable. Use the private release key when
+            // configured; otherwise use Android's standard debug key for this GitHub Actions build.
+            signingConfig = if (keystorePath != null) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
     }
 
@@ -77,4 +79,9 @@ android {
     buildFeatures {
         buildConfig = false
     }
+}
+
+
+dependencies {
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
 }
