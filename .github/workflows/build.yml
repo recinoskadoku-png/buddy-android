@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/gemini-jarvis-spanish]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
@@ -32,6 +32,14 @@ jobs:
           java-version: "21"
 
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+
+      # Offline Hey Jarvis model; inference runs on-device.
+      - name: Prepare Hey Jarvis wake-word assets
+        run: |
+          mkdir -p app/src/main/assets
+          curl -fsSL https://raw.githubusercontent.com/voicute/onnx-wakeword/main/models/melspectrogram.onnx -o app/src/main/assets/melspectrogram.onnx
+          curl -fsSL https://raw.githubusercontent.com/voicute/onnx-wakeword/main/models/en/heyjarvis_r1.onnx -o app/src/main/assets/heyjarvis_r1.onnx
+          curl -fsSL https://raw.githubusercontent.com/voicute/onnx-wakeword/main/models/en/model_info.json -o app/src/main/assets/model_info.json
 
       # proot, talloc, libandroid-shmem and the pty helper, from source with a fixed NDK
       - name: Build native libraries
