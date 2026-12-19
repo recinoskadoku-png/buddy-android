@@ -175,7 +175,10 @@ final class Connections {
      */
     static void saved(Context c, Providers.P q, boolean check) {
         for (String a : AGENTS) {
-            if (q.fits(a) && Prefs.agentDefault(c, a).isEmpty() && !"opencode".equals(a)
+            // Google AI Studio is Buddy's requested primary provider: allow it to become OpenCode's default too.
+            // Other providers keep the existing OpenCode default behavior unchanged.
+            boolean gemini = "generativelanguage.googleapis.com".equals(q.host());
+            if (q.fits(a) && Prefs.agentDefault(c, a).isEmpty() && (!"opencode".equals(a) || gemini)
                     && !SetupState.ownModels(c, a)) Prefs.setAgentDefault(c, a, Providers.ref(q, q.defaultModel()));
         }
         // "Local model" was the first-run choice: OpenCode's chats use this server, not its free models
