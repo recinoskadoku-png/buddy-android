@@ -118,6 +118,13 @@ jobs:
           submodules: true
           path: rebuild-check # a second copy at another path, as F-Droid's build machine would have
 
+      - name: Prepare Hey Jarvis assets for reproducibility check
+        run: |
+          mkdir -p rebuild-check/app/src/main/assets
+          curl -fsSL https://raw.githubusercontent.com/voicute/onnx-wakeword/main/models/melspectrogram.onnx -o rebuild-check/app/src/main/assets/melspectrogram.onnx
+          curl -fsSL https://raw.githubusercontent.com/voicute/onnx-wakeword/main/models/en/heyjarvis_r1.onnx -o rebuild-check/app/src/main/assets/heyjarvis_r1.onnx
+          curl -fsSL https://raw.githubusercontent.com/voicute/onnx-wakeword/main/models/en/model_info.json -o rebuild-check/app/src/main/assets/model_info.json
+
       - name: Check the F-Droid APK is reproducible
         run: |
           pip install --quiet apksigcopier
