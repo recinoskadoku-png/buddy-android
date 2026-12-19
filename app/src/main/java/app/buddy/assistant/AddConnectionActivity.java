@@ -207,6 +207,23 @@ public class AddConnectionActivity extends Screen implements Account.Listener, C
     /** Ways to start without paying: what you get, what it asks of you and what happens to what you send. */
     private void free() {
         lead(getString(R.string.conn_free_lead));
+
+        // Gemini is shown first: it is the requested primary AI provider, while Buddy keeps its other free options.
+        String[] gemini = preset("Google AI Studio");
+        if (gemini != null) {
+            Providers.P have = byHost(gemini);
+            LinearLayout c = card(iconTile(this, R.drawable.ms_key), getString(R.string.conn_gemini_free),
+                    getString(R.string.agents_runs_in, agents(gemini)), have == null ? null : state(have)[0], color(have));
+            fact(c, R.drawable.ms_speed, R.string.conn_fact_gemini_get);
+            fact(c, R.drawable.ms_credit_card, R.string.conn_fact_gemini_card);
+            fact(c, R.drawable.ms_shield_person, R.string.conn_fact_gemini_privacy);
+            fact(c, R.drawable.ms_public, R.string.conn_fact_gemini_region);
+            action(c, have != null ? null : getString(R.string.conn_or_paste), v -> {
+                if (have != null) open(have);
+                else keys(gemini[0]);
+            });
+        }
+
         boolean oc = SetupState.signedIn(this, "opencode");
         LinearLayout c = card(agentTile(this, "opencode"), getString(R.string.conn_opencode_free), runsIn("opencode"),
                 oc ? getString(R.string.conn_ready) : null, OK);
@@ -242,21 +259,6 @@ public class AddConnectionActivity extends Screen implements Account.Listener, C
         fact(c, R.drawable.ms_shield_person, R.string.conn_fact_copilot_privacy);
         action(c, cp ? null : getString(R.string.signin_with_github), v -> agent("copilot"));
 
-        // a key rather than a sign-in, but free to use within its limits: the one preset that belongs here too
-        String[] gemini = preset("Google AI Studio");
-        if (gemini != null) {
-            Providers.P have = byHost(gemini);
-            c = card(iconTile(this, R.drawable.ms_key), getString(R.string.conn_gemini_free),
-                    getString(R.string.agents_runs_in, agents(gemini)), have == null ? null : state(have)[0], color(have));
-            fact(c, R.drawable.ms_speed, R.string.conn_fact_gemini_get);
-            fact(c, R.drawable.ms_credit_card, R.string.conn_fact_gemini_card);
-            fact(c, R.drawable.ms_shield_person, R.string.conn_fact_gemini_privacy);
-            fact(c, R.drawable.ms_public, R.string.conn_fact_gemini_region);
-            action(c, have != null ? null : getString(R.string.conn_or_paste), v -> {
-                if (have != null) open(have);
-                else keys(gemini[0]);
-            });
-        }
         foot(getString(R.string.conn_free_checked));
     }
 
